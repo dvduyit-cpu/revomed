@@ -95,8 +95,13 @@ $copy = [
 
 $values = [
     'site_description' => 'REVOMED — Giải pháp thiết bị y tế phục vụ can thiệp mạch não, mạch vành và tim. Khám phá stent mạch vành, bóng nong và dụng cụ can thiệp.',
-    'company_email' => '', 'company_phone' => '', 'company_tax_id' => '',
-    'company_address_vi' => '', 'company_address_en' => '',
+    'company_name' => 'CÔNG TY TNHH Y TẾ REVOMED',
+    'company_email' => 'info@revomed.vn',
+    'company_phone' => '+84 939783838',
+    'company_mobile' => '0939783838',
+    'company_tax_id' => '',
+    'company_address_vi' => 'Số nhà 25 Lô 10 LK2, Đường Vành Đai Nam, KDC Hà Đô, Phường Thới An, TP Hồ Chí Minh.',
+    'company_address_en' => 'House 25, Lot 10 LK2, Vanh Dai Nam Street, Ha Do Residential Area, Thoi An Ward, Ho Chi Minh City, Vietnam.',
 ];
 foreach ($copy as $key => [$vietnamese, $english]) {
     $values[$key.'_vi'] = $vietnamese;

@@ -1,12 +1,14 @@
 @php
     $email = $site['company_email'] ?? '';
     $phone = $site['company_phone'] ?? '';
+    $mobile = $site['company_mobile'] ?? '';
     $address = $site['company_address_'.$locale] ?? '';
     $hasContactDetails = filled($email) || filled($phone) || filled($address);
 @endphp
 <h2 class="contact-info-title" data-content-keys="contact_block_2_vi">{{ $site['contact_block_2_vi'] }}</h2>
 @if($hasContactDetails)
 <div class="contact-details">
+    @if(filled($mobile))<p><x-admin-icon name="phone" size="22" /><strong>{{ $locale === 'en' ? 'MOBILE' : 'DI ĐỘNG' }}</strong><a href="tel:{{ preg_replace('/[^0-9+]/', '', $mobile) }}" data-content-keys="company_mobile">{{ $mobile }}</a></p>@endif
     @if(filled($email))<p><x-admin-icon name="mail" size="22" /><strong>EMAIL</strong><a href="mailto:{{ $email }}" data-content-keys="company_email">{{ $email }}</a></p>@endif
     @if(filled($phone))<p><x-admin-icon name="phone" size="22" /><strong>{{ __('ĐIỆN THOẠI') }}</strong><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" data-content-keys="company_phone">{{ $phone }}</a></p>@endif
     @if(filled($address))<p><x-admin-icon name="building" size="22" /><strong>{{ __('VĂN PHÒNG') }}</strong><a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($address) }}" target="_blank" rel="noopener noreferrer" data-content-keys="company_address_vi">{{ $address }}<br><small>{{ __('Xem vị trí trên bản đồ ↗') }}</small></a></p>@endif

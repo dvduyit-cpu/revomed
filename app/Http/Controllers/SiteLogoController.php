@@ -14,7 +14,12 @@ class SiteLogoController extends Controller
         abort_unless(is_string($path) && $path !== '' && ! str_contains($path, '..') && ! str_contains($path, '\\') && ! str_starts_with($path, '/'), 404);
 
         $disk = Storage::disk('public');
-        abort_unless($disk->exists($path), 404);
+        if (! $disk->exists($path)) {
+            return response()->file(public_path('images/revomed-logo.svg'), [
+                'Content-Type' => 'image/svg+xml',
+                'Cache-Control' => 'no-cache, public',
+            ]);
+        }
         $file = $disk->path($path);
         $image = @getimagesize($file);
         abort_unless($image && in_array($image[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true), 404);
