@@ -1,2 +1,9 @@
 *
 !.gitignore
+!branding/
+branding/*
+!branding/2vpxg7DsLLKQUQ5llliINFJheH9kXhm1UbpVGrJ0.jpg
+!media/
+media/*
+!media/ai/
+!media/ai/*.webp

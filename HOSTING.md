@@ -1,5 +1,25 @@
 # Đưa website lên hosting
 
+## Ảnh đi kèm khi commit
+
+Các ảnh giao diện trong `public/images/`, bộ ảnh `storage/app/public/media/ai/`
+và logo hiện tại trong `storage/app/public/branding/` được đưa vào Git.
+Sau khi commit các file này và pull trên host, chạy tại thư mục chứa `artisan`:
+
+```bash
+php artisan storage:link
+php artisan optimize:clear
+```
+
+Nếu domain dùng `public_html` riêng, liên kết `public_html/storage` phải trỏ tới
+`storage/app/public` của ứng dụng. Lệnh `storage:link` mặc định chỉ tạo liên kết
+trong `public/` của ứng dụng. Đồng thời chép `public/images/` vào
+`public_html/images/` như hướng dẫn bên dưới. Không chép ảnh upload vào
+`public/images/` vì database đang dùng đường dẫn `/storage/...`.
+
+Git chỉ mang theo các file ảnh; lựa chọn ảnh trong database của máy cá nhân
+không tự đồng bộ lên host. Ảnh upload mới khác vẫn được bỏ qua mặc định.
+
 ## Cập nhật host đang chạy bằng Git
 
 Nếu tên miền dùng `public_html` riêng, `git pull` trong thư mục ứng dụng không tự
